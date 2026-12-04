@@ -11,7 +11,10 @@ object Constants {
         apkFileType = ApkFileType.APK,
         appIconColor = 0x4285F4,
         targets = listOf(
-            // Version the patches were built and checked against.
+            // Versions the patches were built and checked against.
+            AppTarget(
+                version = "15.5.8.766552071-release-arm64-v8a"
+            ),
             AppTarget(
                 version = "15.5.8.766552071-lite_release-arm64-v8a"
             ),

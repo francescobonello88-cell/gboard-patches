@@ -2,7 +2,6 @@ package app.gboard.patches.gboard.theme
 
 import app.gboard.patches.shared.Constants.GBOARD
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.decode
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.patch
@@ -74,8 +73,6 @@ val liquidGlassPatch = patch(
                     "cannot be applied. Please report the Gboard version."
             )
         }
-
-        decode(*surfaces.toTypedArray())
 
         surfaces.forEach { surface ->
             document(surface).use { keyboardSurface ->

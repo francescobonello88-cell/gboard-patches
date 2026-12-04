@@ -7,9 +7,22 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 
 private const val FONT_ASSET = "minecraftia.ttf"
-private const val GOOGLE_SANS_TEXT = "Google Sans Text"
-private const val FONT_FAMILY = "font-family"
-private const val FONT_PROVIDER = "fontProvider"
+
+/** The font family Gboard ships with, which points at the one font file in the APK. */
+private const val BUNDLED_FAMILY = "res/IXS.xml"
+
+/** The one font file in the APK, used by [BUNDLED_FAMILY]. */
+private const val BUNDLED_FONT = "res/dMC.ttf"
+
+/** Every family that asks the Google Fonts provider for Google Sans Text. */
+private val GOOGLE_SANS_TEXT_FAMILIES = listOf(
+    "res/5Om.xml",
+    "res/Y8f.xml",
+    "res/aPB.xml",
+    "res/ewK.xml",
+    "res/lUL.xml",
+    "res/wlf.xml",
+)
 
 /** Holds the class loader the font asset is read with. */
 private object FontAsset
@@ -23,49 +36,31 @@ val minecraftFontPatch = patch(
     compatibleWith(GBOARD)
 
     execute {
-        val families = mutableListOf<Pair<String, String>>()
-        val fontFiles = mutableListOf<String>()
+        val entries = listApkEntries("res/").toSet()
 
-        listApkEntries("res/").forEach { entry ->
-            when {
-                entry.endsWith(".ttf", ignoreCase = true) || entry.endsWith(".otf", ignoreCase = true) ->
-                    fontFiles += entry
-
-                entry.endsWith(".xml") && !entry.drop(4).contains('/') -> {
-                    val text = runCatching {
-                        String(resourceFile(entry, false).readBytes(), Charsets.ISO_8859_1)
-                    }.getOrNull()
-
-                    if (text != null && text.contains(FONT_FAMILY)) families += entry to text
-                }
-            }
-        }
-
-        // The font family Gboard already ships with, the one that points at a font file in the APK.
-        val bundledFamily = families.firstOrNull { !it.second.contains(FONT_PROVIDER) }?.first
-            ?: throw PatchException(
-                "No bundled font family found in this Gboard version, so the Minecraft font cannot " +
-                    "be applied. Please report the Gboard version.",
-            )
-
-        val familyBytes = resourceFile(bundledFamily, false).readBytes()
-
-        // Every family that asks the Google Fonts provider for Google Sans Text.
-        val targets = families
-            .filter { (entry, text) -> entry != bundledFamily && text.contains(GOOGLE_SANS_TEXT) }
-            .map { it.first }
-
-        if (targets.isEmpty()) {
+        if (BUNDLED_FAMILY !in entries || BUNDLED_FONT !in entries) {
             throw PatchException(
-                "No Google Sans Text font family found in this Gboard version. Please report the " +
-                    "Gboard version.",
+                "This Gboard version does not keep its bundled font where expected " +
+                    "($BUNDLED_FAMILY, $BUNDLED_FONT), so the Minecraft font cannot be applied. " +
+                    "It listed ${entries.size} res entries. Please report the Gboard version.",
             )
         }
 
-        targets.forEach { resourceFile(it, false).writeBytes(familyBytes) }
+        val families = GOOGLE_SANS_TEXT_FAMILIES.filter { it in entries }
 
-        if (fontFiles.isEmpty()) {
-            throw PatchException("No bundled font file found in this Gboard version.")
+        if (families.isEmpty()) {
+            throw PatchException(
+                "This Gboard version does not keep its Google Sans Text families where expected " +
+                    "(none of ${GOOGLE_SANS_TEXT_FAMILIES.size} known names), so the Minecraft font " +
+                    "cannot be applied. Please report the Gboard version.",
+            )
+        }
+
+        // Read the bundled family as text, then use it in place of every Google Sans Text family.
+        val bundledXml = resourceFile(BUNDLED_FAMILY).readText()
+
+        families.forEach { family ->
+            resourceFile(family, false).writeText(bundledXml)
         }
 
         // The font file those families now point at.
@@ -74,6 +69,6 @@ val minecraftFontPatch = patch(
             ?.use { it.readBytes() }
             ?: throw PatchException("$FONT_ASSET is missing from the patches bundle.")
 
-        fontFiles.forEach { resourceFile(it, false).writeBytes(minecraftBytes) }
+        resourceFile(BUNDLED_FONT, false).writeBytes(minecraftBytes)
     }
 }
