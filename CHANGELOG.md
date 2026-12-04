@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/francescobonello88-cell/gboard-patches/compare/v1.0.1...v1.0.2) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* publish the bundle without the dev branch backmerge ([0f055a4](https://github.com/francescobonello88-cell/gboard-patches/commit/0f055a4dac6eaaee67ae9de8b73c5e58189e548d))
+
 ## [1.0.1](https://github.com/francescobonello88-cell/gboard-patches/compare/v1.0.0...v1.0.1) (2026-12-04)
 
 ### 🐛 Bug Fixes
