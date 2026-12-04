@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/francescobonello88-cell/gboard-patches/compare/v1.0.0...v1.0.1) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* read each Gboard resource once and skip entries that cannot be read ([9f51767](https://github.com/francescobonello88-cell/gboard-patches/commit/9f51767dfa426245d5bb6cb7a2f28d50ad3b4673))
+
 ## 1.0.0 (2026-12-04)
 
 ### ✨ New Features
