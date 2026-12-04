@@ -1,3 +1,10 @@
+## [1.0.4](https://github.com/francescobonello88-cell/gboard-patches/compare/v1.0.3...v1.0.4) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* only edit shapes and never add invalid children to the keyboard drawables ([29b3b5f](https://github.com/francescobonello88-cell/gboard-patches/commit/29b3b5f0b5dd1f4eb88368092c67a687213994a2))
+* read the glass options through their delegates ([1aa7c0d](https://github.com/francescobonello88-cell/gboard-patches/commit/1aa7c0dca19e7542a9ebfa78fa668327144ff0fa))
+
 ## [1.0.3](https://github.com/francescobonello88-cell/gboard-patches/compare/v1.0.2...v1.0.3) (2026-12-04)
 
 ### 🐛 Bug Fixes

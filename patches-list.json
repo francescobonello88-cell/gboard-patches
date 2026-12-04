@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "patches": [
     {
       "name": "Liquid glass keyboard",
-      "description": "Turns the keyboard background into frosted glass: a see-through surface with a hairline border and rounder corners, so the app behind the keyboard shows through.",
+      "description": "Turns the keyboard surface into frosted glass: a see-through panel with a hairline border and rounder corners, so the app behind the keyboard shows through.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -45,7 +45,7 @@
         {
           "key": "glassTint",
           "title": "Glass tint",
-          "description": "Fill of the keyboard surface. #59FFFFFF is frosted white, #59000000 frosted black, #33FFFFFF nearly clear.",
+          "description": "Colour and opacity of the glass. The first two digits are the opacity in hex, so 59 is about a third see-through and B3 is about 70% opaque.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "#59FFFFFF",
@@ -53,8 +53,8 @@
         },
         {
           "key": "glassBorder",
-          "title": "Glass border",
-          "description": "Hairline border of the keyboard surface.",
+          "title": "Border colour",
+          "description": "Colour of the hairline border around the keyboard surface.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "#8AFFFFFF",
@@ -63,10 +63,10 @@
         {
           "key": "glassCorner",
           "title": "Corner radius",
-          "description": "Roundness of the keyboard surface.",
+          "description": "How round the corners of the keyboard surface are.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "24.0dp",
+          "default": "28dp",
           "values": null
         }
       ]

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.3** (`main`) · **2 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.4** (`main`) · **2 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -10,7 +10,7 @@
 
 | Patch | Details |
 |---|---|
-| **Liquid glass keyboard** | Turns the keyboard background into frosted glass: a see-through surface with a hairline border and rounder corners, so the app behind the keyboard shows through.<br><sub>Options: Glass tint, Glass border, Corner radius</sub> |
+| **Liquid glass keyboard** | Turns the keyboard surface into frosted glass: a see-through panel with a hairline border and rounder corners, so the app behind the keyboard shows through.<br><sub>Options: Glass tint, Border colour, Corner radius</sub> |
 | **Minecraft font** | Shows the keyboard and its suggestions in the Minecraftia pixel font instead of Google Sans Text. |
 
 ---
