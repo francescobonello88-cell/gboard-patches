@@ -1,5 +1,102 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.0.0",
-  "patches": []
+  "version": "1.0.0",
+  "patches": [
+    {
+      "name": "Liquid glass keyboard",
+      "description": "Turns the keyboard background into frosted glass: a see-through surface with a hairline border and rounder corners, so the app behind the keyboard shows through.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "15.5.8.766552071-lite_release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "glassTint",
+          "title": "Glass tint",
+          "description": "Fill of the keyboard surface. #59FFFFFF is frosted white, #59000000 frosted black, #33FFFFFF nearly clear.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "#59FFFFFF",
+          "values": null
+        },
+        {
+          "key": "glassBorder",
+          "title": "Glass border",
+          "description": "Hairline border of the keyboard surface.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "#8AFFFFFF",
+          "values": null
+        },
+        {
+          "key": "glassCorner",
+          "title": "Corner radius",
+          "description": "Roundness of the keyboard surface.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "24.0dp",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Minecraft font",
+      "description": "Shows the keyboard and its suggestions in the Minecraftia pixel font instead of Google Sans Text.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "15.5.8.766552071-lite_release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    }
+  ]
 }

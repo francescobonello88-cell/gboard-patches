@@ -20,7 +20,11 @@ where they expect them.
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/francescobonello88-cell/gboard-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Gboard**](PATCHES.md#gboard-comgoogleandroidinputmethodlatin) | 2 | `15.5.8.766552071-lite_release-arm64-v8a` | [`com.google.android.inputmethod.latin`](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin) |
 <!-- PATCHES_END -->
 
 ## 📄 License
