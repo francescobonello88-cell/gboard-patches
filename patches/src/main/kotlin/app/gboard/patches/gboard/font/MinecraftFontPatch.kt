@@ -14,58 +14,61 @@ private const val FONT_PROVIDER = "fontProvider"
 /** Holds the class loader the font asset is read with. */
 private object FontAsset
 
-private fun resourceText(path: String) =
-    String(resourceFile(path, false).readBytes(), Charsets.ISO_8859_1)
-
-private fun topLevelResourceXml() = listApkEntries("res/").filter { entry ->
-    entry.startsWith("res/") && entry.endsWith(".xml") && entry.drop(4).count { it == '/' } == 0
-}
-
 @Suppress("unused")
 val minecraftFontPatch = patch(
     name = "Minecraft font",
     description = "Shows the keyboard and its suggestions in the Minecraftia pixel font instead of " +
-        "Google Sans Text."
+        "Google Sans Text.",
 ) {
     compatibleWith(GBOARD)
 
     execute {
-        val entries = topLevelResourceXml()
+        val families = mutableListOf<Pair<String, String>>()
+        val fontFiles = mutableListOf<String>()
+
+        listApkEntries("res/").forEach { entry ->
+            when {
+                entry.endsWith(".ttf", ignoreCase = true) || entry.endsWith(".otf", ignoreCase = true) ->
+                    fontFiles += entry
+
+                entry.endsWith(".xml") && !entry.drop(4).contains('/') -> {
+                    val text = runCatching {
+                        String(resourceFile(entry, false).readBytes(), Charsets.ISO_8859_1)
+                    }.getOrNull()
+
+                    if (text != null && text.contains(FONT_FAMILY)) families += entry to text
+                }
+            }
+        }
 
         // The font family Gboard already ships with, the one that points at a font file in the APK.
-        val bundledFamily = entries.firstOrNull { entry ->
-            val text = resourceText(entry)
-            text.contains(FONT_FAMILY) && !text.contains(FONT_PROVIDER)
-        } ?: throw PatchException(
-            "No bundled font family found in this Gboard version, so the Minecraft font cannot be " +
-                "applied. Please report the Gboard version."
-        )
+        val bundledFamily = families.firstOrNull { !it.second.contains(FONT_PROVIDER) }?.first
+            ?: throw PatchException(
+                "No bundled font family found in this Gboard version, so the Minecraft font cannot " +
+                    "be applied. Please report the Gboard version.",
+            )
 
         val familyBytes = resourceFile(bundledFamily, false).readBytes()
 
         // Every family that asks the Google Fonts provider for Google Sans Text.
-        val targets = entries.filter { entry ->
-            entry != bundledFamily && resourceText(entry).contains(GOOGLE_SANS_TEXT)
-        }
+        val targets = families
+            .filter { (entry, text) -> entry != bundledFamily && text.contains(GOOGLE_SANS_TEXT) }
+            .map { it.first }
 
         if (targets.isEmpty()) {
             throw PatchException(
                 "No Google Sans Text font family found in this Gboard version. Please report the " +
-                    "Gboard version."
+                    "Gboard version.",
             )
         }
 
         targets.forEach { resourceFile(it, false).writeBytes(familyBytes) }
 
-        // The font file those families now point at.
-        val fontFiles = listApkEntries("res/").filter {
-            it.endsWith(".ttf", ignoreCase = true) || it.endsWith(".otf", ignoreCase = true)
-        }
-
         if (fontFiles.isEmpty()) {
             throw PatchException("No bundled font file found in this Gboard version.")
         }
 
+        // The font file those families now point at.
         val minecraftBytes = FontAsset::class.java.classLoader
             .getResourceAsStream(FONT_ASSET)
             ?.use { it.readBytes() }
