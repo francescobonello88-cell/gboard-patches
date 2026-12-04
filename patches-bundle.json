@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-04T09:58:00",
-  "description": "## [1.0.2](https://github.com/francescobonello88-cell/gboard-patches/compare/v1.0.1...v1.0.2) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* publish the bundle without the dev branch backmerge ([0f055a4](https://github.com/francescobonello88-cell/gboard-patches/commit/0f055a4dac6eaaee67ae9de8b73c5e58189e548d))",
-  "download_url": "https://github.com/francescobonello88-cell/gboard-patches/releases/download/v1.0.2/patches-1.0.2.mpp",
+  "created_at": "2026-12-04T10:19:16",
+  "description": "## [1.0.3](https://github.com/francescobonello88-cell/gboard-patches/compare/v1.0.2...v1.0.3) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* read the bundled font family as decoded text so the Minecraft font applies ([cad5e23](https://github.com/francescobonello88-cell/gboard-patches/commit/cad5e232dd13a1e521eb29cf4a6463c521206f5b))",
+  "download_url": "https://github.com/francescobonello88-cell/gboard-patches/releases/download/v1.0.3/patches-1.0.3.mpp",
   "signature_download_url": "",
-  "version": "1.0.2"
+  "version": "1.0.3"
 }
