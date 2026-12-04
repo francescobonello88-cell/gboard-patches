@@ -27,7 +27,7 @@ val liquidGlassPatch = patch(
 ) {
     compatibleWith(GBOARD)
 
-    val glassTint = stringOption(
+    val glassTint by stringOption(
         key = "glassTint",
         title = "Glass tint",
         description = "Colour and opacity of the glass. The first two digits are the opacity in " +
@@ -37,7 +37,7 @@ val liquidGlassPatch = patch(
         validator = { it.isNullOrBlank() || HEX_COLOR.matches(it.trim()) },
     )
 
-    val glassBorder = stringOption(
+    val glassBorder by stringOption(
         key = "glassBorder",
         title = "Border colour",
         description = "Colour of the hairline border around the keyboard surface.",
@@ -46,7 +46,7 @@ val liquidGlassPatch = patch(
         validator = { it.isNullOrBlank() || HEX_COLOR.matches(it.trim()) },
     )
 
-    val glassCorner = stringOption(
+    val glassCorner by stringOption(
         key = "glassCorner",
         title = "Corner radius",
         description = "How round the corners of the keyboard surface are.",
@@ -56,9 +56,9 @@ val liquidGlassPatch = patch(
     )
 
     execute {
-        val tint = glassTint!!
-        val border = glassBorder!!
-        val radius = glassCorner!!
+        val tint = glassTint?.trim()?.takeIf { it.isNotEmpty() } ?: "#59FFFFFF"
+        val border = glassBorder?.trim()?.takeIf { it.isNotEmpty() } ?: "#8AFFFFFF"
+        val radius = glassCorner?.trim()?.takeIf { it.isNotEmpty() } ?: "28dp"
 
         val entries = listApkEntries("res/").toSet()
         val surfaces = KEYBOARD_SURFACES.filter { it in entries }
