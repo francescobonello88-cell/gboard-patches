@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.2** (`main`) · **2 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.3** (`main`) · **2 patches** across **1 app** · back to [README](README.md)
 
 ---
 
 ## Gboard (com.google.android.inputmethod.latin)
 
-**Supported versions:** `15.5.8.766552071-lite_release-arm64-v8a`
+**Supported versions:** `15.5.8.766552071-release-arm64-v8a` `15.5.8.766552071-lite_release-arm64-v8a`
 
 | Patch | Details |
 |---|---|
